@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kontak | Optima Multi Sinergi</title>
+    <link rel="shortcut icon" href="assets/img/iconoms.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css" />
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'popins', sans-serif;
+            background: #f8f9fa
+        }
+
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand-logo {
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .map-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        }
+
+        .map-box iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        }
+
+        .contact-form .form-control {
+            border-radius: 0;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .captcha-box {
+            border: 1px solid #ddd;
+            padding: 14px;
+            font-size: 14px;
+            background: #f9f9f9;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #0000FF, #FFD700);
+            color: #fff;
+            border-radius: 0;
+            font-weight: 600;
+            border: none;
+            padding: 10px 30px;
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+
+        /* OFFICE LIST */
+        .office-list {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .office {
+            margin-bottom: 50px;
+        }
+
+        .office h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .office p {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/46.png" alt="Optima Multi Sinergi" class="navbar-brand-logo" />
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang kami</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Layanan
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="detail1.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="cloudsolutions.html">Cloud Solutions</a></li>
+                            <li><a class="dropdown-item" href="itsecurity.html">IT Security</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="karir.html">Karir</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- CONTACT -->
+    <section class="contact-section">
+        <div class="container">
+
+            <!-- MAP & FORM -->
+            <div class="row g-4 mb-5">
+
+                <!-- MAP -->
+                <div class="col-lg-6">
+                    <div class="map-box">
+                        <iframe src="https://www.google.com/maps?q=Optima%20Multi%20Sinergi&z=16&output=embed"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="col-lg-6">
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Nama Lengkap *" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="E-mail *" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="No. Telpon">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Kota">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Komentar *" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="captcha-box">
+                                <input type="checkbox"> Saya bukan robot
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" required>
+                            <label class="form-check-label small">
+                                Dengan menggunakan formulir ini Anda setuju dengan penyimpanan dan penanganan data Anda.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient">
+                            Kirim
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- OFFICE LIST -->
+            <div class="office-list">
+
+                <div class="office">
+                    <h5>HEAD OFFICE</h5>
+                    <p>Ruko Mega Peterongan, Jl. Kanal No. 5a, Lamper Lor, Semarang Selatan</p>
+                    <p>Kota Semarang, Jawa Tengah 50242</p>
+                    <p><strong>HUBUNGI KAMI</strong><br>0813-8313-9864</p>
+                    <p><strong>EMAIL</strong><br>marketing@optimasolution.co.id</p>
+                </div>
+
+                <div class="office">
+                    <h5>BRANCH OFFICE JAYAPURA</h5>
+                    <p>Jl. Mambruk No. 47, Perumnas III Distrik Heram</p>
+                    <p>Kota Jayapura, Papua</p>
+                    <p><strong>HUBUNGI KAMI</strong><br>0813-2821-4991</p>
+                    <p><strong>EMAIL</strong><br>aryocerah@gmail.com</p>
+                </div>
+
+                <div class="office">
+                    <h5>BRANCH OFFICE MALANG</h5>
+                    <p>Perumahan Dirgantara Permai, Jl. Dirgantara VI Blok BXI No 29</p>
+                    <p>Kota Malang, Jawa Timur 65138</p>
+                    <p><strong>HUBUNGI KAMI</strong><br>0812-3312-875</p>
+                    <p><strong>EMAIL</strong><br>firmanto.gigih1982@gmail.com</p>
+                </div>
+
+                <div class="office">
+                    <h5>BRANCH OFFICE BEKASI</h5>
+                    <p>Gedung JIA Business Center, Jl. Cut Mutia No.30</p>
+                    <p>Bekasi Timur, Jawa Barat 17113</p>
+                    <p><strong>HUBUNGI KAMI</strong><br>0811-8704-548</p>
+                    <p><strong>EMAIL</strong><br>tatang.sutarman@optimasolution.co.id</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

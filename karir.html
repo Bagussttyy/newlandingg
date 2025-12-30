@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karir - Optima Multi Sinergi</title>
+    <link rel="shortcut icon" href="assets/img/iconoms.png" type="image/x-icon">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --dark: #1f2937;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left,
+                    #4a90e230,
+                    transparent 40%),
+                radial-gradient(circle at bottom right, #6366f130, transparent 40%),
+                #f5f7fa;
+        }
+
+        .custom-navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+ /* Navbar */
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand-logo {
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+
+        /* ================= TITLE ================= */
+        .page-title {
+            text-align: center;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 60px;
+        }
+
+        /* ================= GRID ================= */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* ================= CARD ================= */
+        .job-card {
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            text-decoration: none;
+        }
+
+        /* ================= HEADER ================= */
+        .job-header {
+            position: relative;
+            height: 440px;
+            padding: 30px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .job-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.85));
+        }
+
+        .job-header>* {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge-custom {
+            background: var(--glass);
+            color: #111;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .position-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .requirements-box {
+            background: var(--glass);
+            border-radius: 14px;
+            padding: 20px;
+            color: #111;
+        }
+
+        .requirements-box li {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        /* ================= BODY ================= */
+        .job-body {
+            padding: 30px;
+        }
+
+        .job-title {
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-section {
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .apply-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #4a90e2, #6366f1);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .apply-button:hover {
+            box-shadow: 0 15px 40px #4a90e280;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 30px 0;
+            color: #6b7280;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+   <!-- Header/Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/46.png" alt="Optima Multi Sinergi" class="navbar-brand-logo" />
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang kami</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Layanan
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="detail1.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="cloudsolutions.html">Cloud Solutions</a></li>
+                            <li><a class="dropdown-item" href="itsecurity.html">IT Security</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="karir.html">Karir</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ================= CONTENT ================= -->
+    <div class="container py-5">
+        <h1 class="page-title">Lowongan Pekerjaan</h1>
+        <p class="page-subtitle">
+            Bangun masa depan digital bersama tim profesional
+        </p>
+
+        <div class="jobs-grid">
+
+            <!-- CARD ANDROID -->
+            <a href="detail-android.html" class="job-card">
+                <div class="job-header"
+                    style="background-image: url('https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=800')">
+                    <div class="badges">
+                        <span class="badge-custom">
+                            <i class="bi bi-star-fill"></i> Junior
+                        </span>
+                        <span class="badge-custom">
+                            <i class="bi bi-briefcase"></i> Fulltime
+                        </span>
+                        <span class="badge-custom">
+                            <i class="bi bi-android2"></i> Android
+                        </span>
+                    </div>
+
+                    <div class="position-title">Junior Android Developer</div>
+
+                    <div class="requirements-box">
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Kotlin / Java</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Android Studio</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> REST API & JSON</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Firebase / SQLite</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Fresh Graduate welcome</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-body">
+                    <div class="job-title">Junior Android Developer</div>
+
+                    <div class="contact-section">
+                        <i class="bi bi-envelope"></i> hr.optimamultisinergi@gmail.com<br />
+                        <i class="bi bi-whatsapp"></i> +62 895-0709-4710
+                    </div>
+
+                    <button class="apply-button"
+                        onclick="event.preventDefault(); event.stopPropagation(); applyJob('Junior Android Developer')">
+                        <i class="bi bi-send-fill"></i> Lamar Sekarang
+                    </button>
+                </div>
+            </a>
+
+
+            <!-- CARD 2 -->
+            <a href="detail-fullstack.html" class="job-card">
+                <div class="job-header"
+                    style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800')">
+                    <div class="badges">
+                        <span class="badge-custom"><i class="bi bi-star-fill"></i> Junior</span>
+                        <span class="badge-custom"><i class="bi bi-briefcase"></i> Fulltime</span>
+                    </div>
+
+                    <div class="position-title">Junior Fullstack Programmer</div>
+
+                    <div class="requirements-box">
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> HTML, CSS, JavaScript</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> PHP / Laravel / Node.js</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> MySQL & REST API</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Fresh Graduate welcome</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-body">
+                    <div class="job-title">Junior Fullstack Programmer</div>
+                    <div class="contact-section">
+                        <i class="bi bi-envelope"></i> hr.optimamultisinergi@gmail.com<br />
+                        <i class="bi bi-whatsapp"></i> +62 813-8315-0864
+                    </div>
+                    <button class="apply-button"
+                        onclick="event.preventDefault(); event.stopPropagation(); applyJob('Junior Fullstack Programmer')">
+                        <i class="bi bi-send-fill"></i> Lamar Sekarang
+                    </button>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">© 2025 PT OPTIMA MULTI SINERGI — All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyJob(pos) {
+            const msg = `Halo, saya tertarik melamar posisi ${pos} di PT Optima Multi Sinergi`;
+            window.open(
+                `https://wa.me/6289507094710?text=${encodeURIComponent(msg)}`,
+                "_blank"
+            );
+        }
+    </script>
+</body>
+
+</html>

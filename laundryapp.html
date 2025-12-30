@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry App – Detail Proyek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand-logo {
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            padding: 100px 20px 80px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '🧺';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+
+        .hero-section::after {
+            content: '👕';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            top: 30%;
+            right: 10%;
+            transform: rotate(15deg);
+        }
+
+        .hero-section h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-section .lead {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-tech {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .badge-tech:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(6, 182, 212, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .preview-img {
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-img:hover {
+            transform: scale(1.02);
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            border-radius: 5px;
+            margin: 20px auto;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .spec-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #06b6d4;
+            transition: all 0.3s ease;
+        }
+
+        .spec-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.1);
+        }
+
+        .spec-label {
+            font-weight: 700;
+            color: #0891b2;
+            margin-right: 10px;
+        }
+
+        .spec-value {
+            color: #475569;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #06b6d4;
+            border: 2px solid #06b6d4;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #06b6d4;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            padding: 60px 20px;
+            color: white;
+            margin: 80px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-section .lead {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: #0891b2;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/46.png" alt="Optima Multi Sinergi" class="navbar-brand-logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang kami</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Layanan
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="detail1.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="cloudsolutions.html">Cloud Solutions</a></li>
+                            <li><a class="dropdown-item" href="itsecurity.html">IT Security</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="karir.html">Karir</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Laundry App</h1>
+            <p class="lead">Sistem Manajemen Laundry Digital – Kelola Pesanan, Pelanggan, dan Transaksi dengan Mudah</p>
+
+            <div class="mt-4">
+                <span class="badge-tech">React Native</span>
+                <span class="badge-tech">TypeScript</span>
+                <span class="badge-tech">Firebase</span>
+                <span class="badge-tech">Node.js</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="assets/img/applaundry.jpg" class="img-fluid preview-img" alt="">
+                </div>
+               
+                <div class="col-lg-6">
+                    <h2 class="section-title">Tentang Aplikasi</h2>
+                    <div class="divider" style="margin-left: 0;"></div>
+                    <p class="about-text">
+                        Laundry App adalah aplikasi manajemen laundry berbasis <strong>mobile dan web</strong> yang dirancang untuk 
+                        membantu bisnis laundry mengelola pesanan, pelanggan, inventory, dan keuangan secara efisien dan terorganisir.
+                    </p>
+
+                    <p class="about-text">
+                        Dengan interface yang intuitif dan fitur otomasi, aplikasi ini mempercepat proses operasional dan meningkatkan 
+                        kepuasan pelanggan melalui tracking pesanan real-time dan notifikasi otomatis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- FEATURES -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title text-center">Fitur Unggulan</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle text-center">
+                Solusi lengkap untuk mengelola bisnis laundry Anda secara profesional dan efisien
+            </p>
+
+            <div class="row g-4 mt-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h5 class="fw-bold mb-3">Manajemen Pesanan</h5>
+                        <p class="text-muted">Catat dan kelola pesanan laundry dengan sistem tracking lengkap dari penerimaan hingga pengambilan.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h5 class="fw-bold mb-3">Database Pelanggan</h5>
+                        <p class="text-muted">Simpan data pelanggan, riwayat transaksi, dan preferensi layanan untuk pengalaman yang lebih personal.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔔</div>
+                        <h5 class="fw-bold mb-3">Notifikasi Otomatis</h5>
+                        <p class="text-muted">Kirim notifikasi WhatsApp/SMS otomatis kepada pelanggan tentang status pesanan mereka.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h5 class="fw-bold mb-3">Pembayaran Digital</h5>
+                        <p class="text-muted">Terima pembayaran melalui berbagai metode: cash, transfer, e-wallet, dan QRIS.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h5 class="fw-bold mb-3">Laporan & Analitik</h5>
+                        <p class="text-muted">Dashboard lengkap dengan grafik penjualan, performa karyawan, dan analisis bisnis mendalam.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏷️</div>
+                        <h5 class="fw-bold mb-3">Sistem Barcode</h5>
+                        <p class="text-muted">Generate dan scan barcode untuk tracking pesanan yang lebih cepat dan akurat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="content-section" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title text-center">Spesifikasi Teknis</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle text-center">
+                Dibangun dengan teknologi modern untuk performa dan keamanan maksimal
+            </p>
+
+            <div class="row mt-5 g-4">
+                <div class="col-lg-6">
+                    <div class="spec-card">
+                        <span class="spec-label">Platform:</span>
+                        <span class="spec-value">iOS & Android (Cross-platform)</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Framework:</span>
+                        <span class="spec-value">React Native + Expo</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Bahasa:</span>
+                        <span class="spec-value">TypeScript</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">UI Library:</span>
+                        <span class="spec-value">React Native Paper</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="spec-card">
+                        <span class="spec-label">Backend:</span>
+                        <span class="spec-value">Node.js + Express</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Database:</span>
+                        <span class="spec-value">Firebase Firestore</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Authentication:</span>
+                        <span class="spec-value">Firebase Auth + JWT</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Status:</span>
+                        <span class="spec-value">Beta Testing </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="content-section">
+        <div class="container text-center">
+            <h2 class="section-title">Tertarik Menggunakan Laundry App?</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">
+                Tingkatkan efisiensi bisnis laundry Anda dan berikan pengalaman terbaik untuk pelanggan
+            </p>
+        
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">© 2025 PT OPTIMA MULTI SINERGI — All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

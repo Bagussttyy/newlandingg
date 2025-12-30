@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Opbitory App – Detail Proyek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+          .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand-logo {
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 100px 20px 80px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-section h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-section .lead {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-tech {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .badge-tech:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .preview-img {
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-img:hover {
+            transform: scale(1.02);
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            border-radius: 5px;
+            margin: 20px auto;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .spec-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4f46e5;
+            transition: all 0.3s ease;
+        }
+
+        .spec-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1);
+        }
+
+        .spec-label {
+            font-weight: 700;
+            color: #4f46e5;
+            margin-right: 10px;
+        }
+
+        .spec-value {
+            color: #475569;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: none;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4f46e5;
+            border: 2px solid #4f46e5;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 60px 20px;
+            color: white;
+            margin: 80px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-section .lead {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: #6366f1;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+
+<body>
+      <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/46.png" alt="Optima Multi Sinergi" class="navbar-brand-logo" />
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang kami</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Layanan
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="detail1.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="cloudsolutions.html">Cloud Solutions</a></li>
+                            <li><a class="dropdown-item" href="itsecurity.html">IT Security</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="karir.html">Karir</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Smart Opbitory App</h1>
+            <p class="lead">Aplikasi Point of Sale Modern untuk UMKM – Cepat, Mudah, dan Hemat</p>
+
+            <div class="mt-4">
+                <span class="badge-tech">Cordova</span>
+                <span class="badge-tech">JavaScript</span>
+                <span class="badge-tech">NodeJS</span>
+                <span class="badge-tech">Framework7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                   
+                <img src="assets/img/smartopbitory.jpg" class="img-fluid preview-img" alt="">
+            </div>
+               
+                <div class="col-lg-6">
+                    <h2 class="section-title">Tentang Aplikasi</h2>
+                    <div class="divider" style="margin-left: 0;"></div>
+                    <p class="about-text">
+                        Smart Opbitory App adalah aplikasi <strong>Point of Sale (POS)</strong> berbasis Android yang dirancang khusus 
+                        untuk membantu UMKM mengelola transaksi, stok, laporan, dan keuangan tanpa perlu menggunakan komputer.
+                    </p>
+
+                    <p class="about-text">
+                        Aplikasi ini memiliki desain antarmuka modern, cepat dioperasikan, dan dapat berjalan di semua perangkat Android dengan performa optimal.
+                    </p>
+
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+  
+
+    <!-- FEATURES -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title text-center">Fitur Unggulan</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle text-center">
+                Kelola bisnis Anda dengan lebih efisien menggunakan fitur-fitur canggih yang kami sediakan
+            </p>
+
+            <div class="row g-4 mt-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h5 class="fw-bold mb-3">Manajemen Stok</h5>
+                        <p class="text-muted">Pantau keluar-masuk barang secara real-time untuk menghindari kekurangan stok dan mengoptimalkan inventory.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧾</div>
+                        <h5 class="fw-bold mb-3">Laporan Penjualan</h5>
+                        <p class="text-muted">Hasilkan laporan otomatis harian, mingguan, hingga bulanan dengan visualisasi grafik yang mudah dipahami.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h5 class="fw-bold mb-3">Pencatatan Keuangan</h5>
+                        <p class="text-muted">Kelola biaya, pendapatan, dan profit dengan sistem perhitungan otomatis yang akurat dan terstruktur.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h5 class="fw-bold mb-3">Sinkronisasi Otomatis</h5>
+                        <p class="text-muted">Data tersimpan di perangkat namun tetap dapat disinkronkan ke cloud untuk backup dan akses multi-device.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛠</div>
+                        <h5 class="fw-bold mb-3">Open Source</h5>
+                        <p class="text-muted">Dikembangkan dengan teknologi open source sehingga lebih fleksibel, transparan, dan hemat biaya operasional.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h5 class="fw-bold mb-3">Mobile Friendly</h5>
+                        <p class="text-muted">Ringan, cepat, dan bisa diinstal hampir di semua Android versi terbaru dengan performa yang responsif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="content-section" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title text-center">Spesifikasi Teknis</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle text-center">
+                Dibangun dengan teknologi modern dan arsitektur yang solid
+            </p>
+
+            <div class="row mt-5 g-4">
+                <div class="col-lg-6">
+                    <div class="spec-card">
+                        <span class="spec-label">Platform:</span>
+                        <span class="spec-value">Android (API 21+)</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Bahasa Pemrograman:</span>
+                        <span class="spec-value">JavaScript (ES6+)</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">UI Framework:</span>
+                        <span class="spec-value">Framework7 Mobile UI</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Hybrid Engine:</span>
+                        <span class="spec-value">Apache Cordova</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="spec-card">
+                        <span class="spec-label">Database:</span>
+                        <span class="spec-value">Local Storage / JSON</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Backend (Opsional):</span>
+                        <span class="spec-value">NodeJS + Express</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Modul Integrasi:</span>
+                        <span class="spec-value">POS & Inventory Management</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-label">Status:</span>
+                        <span class="spec-value">Production Ready ✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="content-section">
+        <div class="container text-center">
+            <h2 class="section-title">Siap Mencoba?</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">
+                Tingkatkan efisiensi bisnis Anda dengan Smart Opbitory App sekarang juga
+            </p>
+           
+        </div>
+    </section>
+    <footer class="text-center">
+    <div class="container">
+      <p class="mb-0">© 2025 PT OPTIMA MULTI SINERGI — All Rights Reserved.</p>
+    </div>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
